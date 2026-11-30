@@ -1,4 +1,4 @@
-/* DATA 255 Team 4 — reveal.js setup (public web version: no speaker notes). */
+/* DATA 255 Team 4 — reveal.js setup. Runs offline: every library is in ../vendor. */
 (function () {
   var printing = /print-pdf/i.test(window.location.search);
 
@@ -6,9 +6,11 @@
     width: 1600, height: 900, margin: 0.03, minScale: 0.2, maxScale: 2.0,
     center: false, hash: true, history: false, controls: false, progress: true, slideNumber: false,
     keyboard: true, overview: true, touch: true, help: true,
-    transition: 'fade', transitionSpeed: 'default', backgroundTransition: 'fade',
+    transition: 'cine', transitionSpeed: 'default', backgroundTransition: 'none',   // 'cine' = zoom-and-pan camera move (css/theme.css)
+    parallaxBackgroundImage: printing ? '' : 'assets/canvas.svg',                    // faint dotted canvas that drifts with the camera
+    parallaxBackgroundSize: '3600px 1200px', parallaxBackgroundVertical: 0,
     autoAnimateDuration: 0.9, autoAnimateEasing: 'cubic-bezier(.2,.7,.2,1)',
-    fragmentInURL: true, showNotes: false,
+    fragments: true, fragmentInURL: false, showNotes: false,   // slides build themselves (no fragments)
     pdfSeparateFragments: false, pdfMaxPagesPerSlide: 1,
     highlight: { highlightOnLoad: true },
     plugins: [RevealHighlight]
@@ -26,8 +28,9 @@
       el.textContent = (target * e).toFixed(dec) + suffix;
       if (p < 1) requestAnimationFrame(step);
     }
-    requestAnimationFrame(step);
-    setTimeout(function () { el.textContent = target.toFixed(dec) + suffix; }, dur + 150);
+    el.textContent = (0).toFixed(dec) + suffix;
+    setTimeout(function () { requestAnimationFrame(step); }, 450);       // start once the camera move has landed
+    setTimeout(function () { el.textContent = target.toFixed(dec) + suffix; }, 450 + dur + 150);
   }
   function enter(slide) {
     if (printing || !slide) return;
